@@ -1,0 +1,11 @@
+name: Scratch offline timing
+on:
+  push:
+    branches: [main]
+    paths: [offline-probe.txt]
+permissions: {}
+jobs:
+  offline:
+    runs-on: [self-hosted, scratch-mac]
+    steps:
+      - run: echo scratch-offline

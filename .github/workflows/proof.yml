@@ -17,4 +17,8 @@ jobs:
           echo 'base_sha=${{ github.event.merge_group.base_sha }}'
           echo 'head_sha=${{ github.event.merge_group.head_sha }}'
           sleep 75
+      - name: Time out the refused fixture
+        if: github.event_name == 'pull_request' && github.head_ref == 'renovate/scratch-refused'
+        timeout-minutes: 1
+        run: sleep 75
       - run: echo scratch-proof
