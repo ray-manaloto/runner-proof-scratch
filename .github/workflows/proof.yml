@@ -1,0 +1,20 @@
+name: Scratch proof
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  merge_group:
+    types: [checks_requested]
+permissions: {}
+jobs:
+  scratch-proof:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Record merge group
+        if: github.event_name == 'merge_group'
+        run: |
+          echo 'base_sha=${{ github.event.merge_group.base_sha }}'
+          echo 'head_sha=${{ github.event.merge_group.head_sha }}'
+          sleep 75
+      - run: echo scratch-proof
