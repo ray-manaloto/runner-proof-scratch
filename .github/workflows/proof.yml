@@ -9,12 +9,16 @@ on:
 permissions: {}
 jobs:
   scratch-proof:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, proof3-public]
     steps:
       - name: Record merge group
         if: github.event_name == 'merge_group'
         run: |
           echo 'base_sha=${{ github.event.merge_group.base_sha }}'
           echo 'head_sha=${{ github.event.merge_group.head_sha }}'
-          sleep 75
+          sleep 5
+      - name: Time out the refused fixture
+        if: github.event_name == 'pull_request' && github.head_ref == 'renovate/scratch-refused'
+        timeout-minutes: 1
+        run: sleep 75
       - run: echo scratch-proof
