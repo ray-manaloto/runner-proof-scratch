@@ -9,7 +9,7 @@ on:
 permissions: {}
 jobs:
   scratch-proof:
-    runs-on: [self-hosted, proof3-public]
+    runs-on: ubuntu-latest
     steps:
       - name: Record merge group
         if: github.event_name == 'merge_group'
